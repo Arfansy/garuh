@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMK N 2 Karanganyar - Selamat Datang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@1.5.7/dist/lottie-player.js"></script>
+  <style>
+    /* Custom Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hover-scale {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .hover-scale:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+    /* Parallax Effect */
+    .parallax {
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      position: relative;
+    }
+    @media (max-width: 640px) {
+      .parallax {
+        background-attachment: scroll; /* Disable parallax on mobile for performance */
+      }
+    }
+    /* Background Animation */
+    #background-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(135deg, #059669, #34d399);
+    }
+    /* Lottie Styling */
+    lottie-player {
+      width: 100%;
+      height: 200px;
+      margin-bottom: 1.5rem;
+    }
+    .lottie-fallback {
+      width: 100%;
+      height: 200px;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #4b5563;
+      font-size: 16px;
+      border-radius: 8px;
+    }
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Testimonial and News Card */
+    .testimonial-card, .news-card {
+      transition: transform 0.5s ease, background-color 0.5s ease;
+    }
+    .testimonial-card:hover, .news-card:hover {
+      transform: translateY(-12px);
+      background-color: #f3f4f6;
+    }
+  </style>
+</head>
+<body class="font-sans bg-emerald-100 text-gray-800">
+  <!-- Background Canvas -->
+  <canvas id="background-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="bg-emerald-700 text-white p-5 fixed w-full top-0 z-20 shadow-xl">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-extrabold tracking-tight">SMK N 2 Karanganyar</h1>
+      <div class="space-x-6 hidden md:flex">
+        <a href="#home" class="text-lg hover:text-emerald-200 transition-colors">Beranda</a>
+        <a href="#about" class="text-lg hover:text-emerald-200 transition-colors">Tentang</a>
+        <a href="#programs" class="text-lg hover:text-emerald-200 transition-colors">Program</a>
+        <a href="#news" class="text-lg hover:text-emerald-200 transition-colors">Berita</a>
+        <a href="#testimonials" class="text-lg hover:text-emerald-200 transition-colors">Testimoni</a>
+        <a href="#contact" class="text-lg hover:text-emerald-200 transition-colors">Kontak</a>
+      </div>
+      <button class="md:hidden focus:outline-none" onclick="toggleMenu()">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-emerald-700">
+      <a href="#home" class="block py-3 px-4 hover:bg-emerald-800">Beranda</a>
+      <a href="#about" class="block py-3 px-4 hover:bg-emerald-800">Tentang</a>
+      <a href="#programs" class="block py-3 px-4 hover:bg-emerald-800">Program</a>
+      <a href="#news" class="block py-3 px-4 hover:bg-emerald-800">Berita</a>
+      <a href="#testimonials" class="block py-3 px-4 hover:bg-emerald-800">Testimoni</a>
+      <a href="#contact" class="block py-3 px-4 hover:bg-emerald-800">Kontak</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Parallax -->
+  <section id="home" class="min-h-screen flex items-center parallax bg-cover bg-center relative" style="background-image: url('https://source.unsplash.com/random/1600x900?school')">
+    <div class="container mx-auto text-center text-white bg-black bg-opacity-70 p-12 rounded-2xl fade-in">
+      <h2 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight">Selamat Datang di SMK N 2 Karanganyar</h2>
+      <p class="text-xl md:text-2xl mb-8 font-medium">Ciptakan Masa Depan Cerah dengan Pendidikan Kejuruan Terbaik</p>
+      <a href="#about" class="bg-emerald-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-emerald-700 hover-scale">Jelajahi Sekarang</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 text-emerald-800 fade-in">Tentang Kami</h2>
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="md:w-1/2 mb-8 md:mb-0 fade-in">
+          <img src="https://source.unsplash.com/random/600x400?school-building" alt="School Building" class="rounded-2xl shadow-xl hover-scale">
+        </div>
+        <div class="md:w-1/2 fade-in">
+          <p class="text-lg leading-relaxed mb-4">SMK N 2 Karanganyar adalah sekolah kejuruan unggulan yang berdedikasi mencetak lulusan siap kerja di berbagai industri. Dengan kurikulum berbasis kompetensi, fasilitas modern, dan pengajar profesional, kami mempersiapkan siswa untuk menjadi inovator di bidang teknologi dan industri.</p>
+          <p class="text-lg leading-relaxed">Kami menawarkan lingkungan belajar yang mendukung kreativitas, keterampilan teknis, dan pengembangan karakter untuk menghadapi tantangan global.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs" class="py-24 bg-emerald-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 text-emerald-800 fade-in">Program Unggulan</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover-scale fade-in">
+          <lottie-player src="https://lottie.host/2a6b3e7f-3c2b-4e5e-8e5b-3c2b4e5e8e5b/d0jJ2g7K8L.json" background="transparent" speed="1" loop autoplay onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></lottie-player>
+          <div class="lottie-fallback" style="display: none;">Animasi RPL Gagal Dimuat</div>
+          <h3 class="text-2xl font-semibold mb-2 text-emerald-700">RPL</h3>
+          <p class="text-gray-600">Kuasai pemrograman, pengembangan aplikasi web dan mobile, serta analisis algoritma untuk menjadi software engineer handal. Pelajari HTML, CSS, JavaScript, dan lainnya.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover-scale fade-in">
+          <lottie-player src="https://lottie.host/9f3c2b4e-5e8e-4b3c-8e5b-2b4e5e8e3c2b/7K8Ld0jJ2g.json" background="transparent" speed="1" loop autoplay onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></lottie-player>
+          <div class="lottie-fallback" style="display: none;">Animasi Mesin Gagal Dimuat</div>
+          <h3 class="text-2xl font-semibold mb-2 text-emerald-700">Mesin</h3>
+          <p class="text-gray-600">Pelajari teknik mesin, pengoperasian CNC, dan desain mekanik untuk karir di industri manufaktur modern.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover-scale fade-in">
+          <lottie-player src="https://lottie.host/3c2b4e5e-8e5b-4e2b-3c2b-4e5e8e5b3c2b/2g7K8Ld0jJ.json" background="transparent" speed="1" loop autoplay onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></lottie-player>
+          <div class="lottie-fallback" style="display: none;">Animasi Tekstil Gagal Dimuat</div>
+          <h3 class="text-2xl font-semibold mb-2 text-emerald-700">Tekstil</h3>
+          <p class="text-gray-600">Eksplorasi desain tekstil, produksi kain, dan inovasi fashion untuk industri kreatif.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover-scale fade-in">
+          <lottie-player src="https://lottie.host/8e5b3c2b-4e5e-3c2b-4e2b-8e5b3c2b4e5e/jJ2g7K8Ld0.json" background="transparent" speed="1" loop autoplay onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></lottie-player>
+          <div class="lottie-fallback" style="display: none;">Animasi Ototronik Gagal Dimuat</div>
+          <h3 class="text-2xl font-semibold mb-2 text-emerald-700">Ototronik</h3>
+          <p class="text-gray-600">Gabungkan otomotif dan elektronika untuk menguasai sistem kelistrikan kendaraan modern.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section id="news" class="py-24 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 text-emerald-800 fade-in">Berita Terbaru</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div class="bg-emerald-50 p-6 rounded-2xl shadow-lg news-card fade-in">
+          <img src="https://source.unsplash.com/random/400x200?coding" alt="News 1" class="rounded-lg mb-4 w-full h-48 object-cover">
+          <h3 class="text-xl font-semibold mb-2 text-emerald-700">Juara Lomba Koding 2025</h3>
+          <p class="text-gray-600">Tim RPL kami memenangkan kompetisi koding nasional dengan aplikasi inovatif!</p>
+        </div>
+        <div class="bg-emerald-50 p-6 rounded-2xl shadow-lg news-card fade-in">
+          <img src="https://source.unsplash.com/random/400x200?machine" alt="News 2" class="rounded-lg mb-4 w-full h-48 object-cover">
+          <h3 class="text-xl font-semibold mb-2 text-emerald-700">Workshop CNC Terbaru</h3>
+          <p class="text-gray-600">Jurusan Mesin mengadakan pelatihan CNC dengan teknologi terkini.</p>
+        </div>
+        <div class="bg-emerald-50 p-6 rounded-2xl shadow-lg news-card fade-in">
+          <img src="https://source.unsplash.com/random/400x200?fashion" alt="News 3" class="rounded-lg mb-4 w-full h-48 object-cover">
+          <h3 class="text-xl font-semibold mb-2 text-emerald-700">Pameran Tekstil 2025</h3>
+          <p class="text-gray-600">Karya siswa tekstil memukau di pameran fashion internasional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-24 bg-emerald-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 text-emerald-800 fade-in">Testimoni Siswa</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-lg testimonial-card fade-in">
+          <p class="text-gray-600 italic mb-4">"Program RPL membantu saya membangun aplikasi startup saya sendiri!"</p>
+          <p class="font-semibold text-emerald-700">– Budi, Siswa Kelas XII</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg testimonial-card fade-in">
+          <p class="text-gray-600 italic mb-4">"Jurusan Ototronik membuka peluang karir di industri otomotif modern."</p>
+          <p class="font-semibold text-emerald-700">– Anita, Siswa Kelas XI</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 bg-emerald-700 text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-12 fade-in">Hubungi Kami</h2>
+      <p class="text-xl mb-8 fade-in">Tertarik bergabung? Kirim pertanyaan Anda sekarang!</p>
+      <div class="max-w-lg mx-auto fade-in">
+        <input type="text" placeholder="Nama" class="w-full p-4 mb-4 rounded-lg text-gray-800 focus:ring-2 focus:ring-emerald-500">
+        <input type="email" placeholder="Email" class="w-full p-4 mb-4 rounded-lg text-gray-800 focus:ring-2 focus:ring-emerald-500">
+        <textarea placeholder="Pesan" class="w-full p-4 mb-4 rounded-lg text-gray-800 focus:ring-2 focus:ring-emerald-500 h-36"></textarea>
+        <button class="bg-white text-emerald-700 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 hover-scale">Kirim Pesan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-emerald-900 text-white py-10">
+    <div class="container mx-auto px-4 text-center">
+      <p class="text-lg">&copy; 2025 SMK N 2 Karanganyar. All rights reserved.</p>
+      <div class="mt-4 space-x-4">
+        <a href="#" class="hover:text-emerald-200">Facebook</a>
+        <a href="#" class="hover:text-emerald-200">Instagram</a>
+        <a href="#" class="hover:text-emerald-200">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle Mobile Menu
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Fade-in Animation on Scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    fadeElements.forEach(element => observer.observe(element));
+
+    // Background Animation with Connected Particles
+    const canvas = document.getElementById('background-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    let particles = [];
+    const particleCount = 70;
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 5 + 2;
+        this.speedX = Math.random() * 0.7 - 0.35;
+        this.speedY = Math.random() * 0.7 - 0.35;
+      }
+      update(mouseX, mouseY) {
+        const dx = this.x - mouseX;
+        const dy = this.y - mouseY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const maxDistance = 150;
+        if (distance < maxDistance) {
+          const force = (maxDistance - distance) / maxDistance;
+          this.x += dx * force * 0.04;
+          this.y += dy * force * 0.04;
+        }
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+    }
+    initParticles();
+
+    let mouseX = 0;
+    let mouseY = 0;
+    canvas.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function connectParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distance / 120})`;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(particle => {
+        particle.update(mouseX, mouseY);
+        particle.draw();
+      });
+      connectParticles();
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
